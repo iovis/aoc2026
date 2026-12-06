@@ -7,6 +7,18 @@ fn main() {
     println!("p2 = {:?}", p2(input));
 }
 
+trait TimesExt: Sized {
+    fn times(&self, f: impl FnMut(Self));
+}
+
+impl TimesExt for usize {
+    fn times(&self, mut f: impl FnMut(Self)) {
+        for i in 0..*self {
+            f(i);
+        }
+    }
+}
+
 fn p1(input: &str) -> u64 {
     let mut tally: HashMap<&str, u64> = HashMap::new();
     for line in input.lines() {
@@ -14,11 +26,11 @@ fn p1(input: &str) -> u64 {
     }
 
     let mut total = 1;
-    for _ in 0..3 {
+    3.times(|_| {
         let (&key, _) = tally.iter().max_by_key(|(_, count)| **count).unwrap();
         total *= key.parse::<u64>().unwrap();
         tally.remove(key);
-    }
+    });
 
     total
 }
@@ -30,11 +42,11 @@ fn p2(input: &str) -> u64 {
     }
 
     let mut total = 1;
-    for _ in 0..3 {
+    3.times(|_| {
         let (&key, _) = tally.iter().min_by_key(|(_, count)| **count).unwrap();
         total *= key.parse::<u64>().unwrap();
         tally.remove(key);
-    }
+    });
 
     total
 }
