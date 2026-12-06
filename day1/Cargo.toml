@@ -3,4 +3,11 @@ name = "day1"
 version = "0.1.0"
 edition = "2024"
 
+[[bench]]
+harness = false
+name = "day1"
+
 [dependencies]
+
+[dev-dependencies]
+criterion = "0.8.2"
