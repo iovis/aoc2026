@@ -8,17 +8,12 @@ fn main() {
 }
 
 fn p1(input: &str) -> u64 {
-    let mut tally = input
-        .lines()
-        .fold(HashMap::<&str, u64>::new(), |mut acc, n| {
-            acc.entry(n)
-                .and_modify(|counter| *counter += 1)
-                .or_insert(1);
-            acc
-        });
+    let mut tally: HashMap<&str, u64> = HashMap::new();
+    for line in input.lines() {
+        *tally.entry(line).or_default() += 1;
+    }
 
     let mut total = 1;
-
     for _ in 0..3 {
         let (&key, _) = tally.iter().max_by_key(|(_, count)| **count).unwrap();
         total *= key.parse::<u64>().unwrap();
@@ -29,17 +24,12 @@ fn p1(input: &str) -> u64 {
 }
 
 fn p2(input: &str) -> u64 {
-    let mut tally = input
-        .lines()
-        .fold(HashMap::<&str, u64>::new(), |mut acc, n| {
-            acc.entry(n)
-                .and_modify(|counter| *counter += 1)
-                .or_insert(1);
-            acc
-        });
+    let mut tally: HashMap<&str, u64> = HashMap::new();
+    for line in input.lines() {
+        *tally.entry(line).or_default() += 1;
+    }
 
     let mut total = 1;
-
     for _ in 0..3 {
         let (&key, _) = tally.iter().min_by_key(|(_, count)| **count).unwrap();
         total *= key.parse::<u64>().unwrap();
