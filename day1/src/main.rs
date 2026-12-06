@@ -4,7 +4,7 @@ fn main() {
     let input = include_str!("../input.txt");
 
     println!("p1 = {:?}", p1(input));
-    // println!("p2 = {:?}", p2(input));
+    println!("p2 = {:?}", p2(input));
 }
 
 fn p1(input: &str) -> u64 {
@@ -29,7 +29,24 @@ fn p1(input: &str) -> u64 {
 }
 
 fn p2(input: &str) -> u64 {
-    todo!()
+    let mut tally = input
+        .lines()
+        .fold(HashMap::<&str, u64>::new(), |mut acc, n| {
+            acc.entry(n)
+                .and_modify(|counter| *counter += 1)
+                .or_insert(1);
+            acc
+        });
+
+    let mut total = 1;
+
+    for _ in 0..3 {
+        let (&key, _) = tally.iter().min_by_key(|(_, count)| **count).unwrap();
+        total *= key.parse::<u64>().unwrap();
+        tally.remove(key);
+    }
+
+    total
 }
 
 #[cfg(test)]
@@ -67,7 +84,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "pending"]
     fn p2_test() {
         #[rustfmt::skip]
         let input = concat!(
@@ -94,6 +110,6 @@ mod tests {
             "76\n"
         );
 
-        assert_eq!(p2(input), 123);
+        assert_eq!(p2(input), 193_050);
     }
 }
