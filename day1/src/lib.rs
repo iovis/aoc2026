@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use rustc_hash::FxHashMap;
 
 trait TimesExt: Sized {
     fn times(&self, f: impl FnMut(Self));
@@ -13,7 +13,7 @@ impl TimesExt for usize {
 }
 
 pub fn p1(input: &str) -> u64 {
-    let mut tally: HashMap<&str, u64> = HashMap::new();
+    let mut tally = FxHashMap::<&str, u64>::default();
     for line in input.lines() {
         *tally.entry(line).or_default() += 1;
     }
@@ -29,7 +29,7 @@ pub fn p1(input: &str) -> u64 {
 }
 
 pub fn p2(input: &str) -> u64 {
-    let mut tally: HashMap<&str, u64> = HashMap::new();
+    let mut tally = FxHashMap::<&str, u64>::default();
     for line in input.lines() {
         *tally.entry(line).or_default() += 1;
     }
